@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>総合力計算機</title>
+</head>
+<body>
+
+<h1>総合力計算機</h1>
+<style>
+body{
+    background-color: lightblue;
+}
+
+h1{
+    color: darkblue;
+}
+</style>
+
+<p>キャラクター名</p>
+<input type="text" id="name">
+
+<p>HP</p>
+<input type="number" id="hp">
+
+<p>攻撃力</p>
+<input type="number" id="atk">
+
+<p>防御力</p>
+<input type="number" id="def">
+
+<p>レベル</p>
+<input type="number" id="lv">
+
+<br><br>
+
+<button onclick="calcPower()">
+    計算
+</button>
+
+<p id="result"></p>
+<script>
+function calcPower()
+{
+    let name = document.getElementById("name").value;
+    let hp = Number(document.getElementById("hp").value);
+    let atk = Number(document.getElementById("atk").value);
+    let def = Number(document.getElementById("def").value);
+    let lv = Number(document.getElementById("lv").value);
+
+    let power = (hp + atk + def) * (lv / 2);
+
+    document.getElementById("result").textContent =
+       name + "　総合力 : " + power;
+}
+</script>
+
+</body>
+</html>
